@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>استمارة بداية مشروعك — Eng. Osama Abdelrazek | تفاصيل ديكور</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=Cairo:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0A08;
+    --card:#15120D;
+    --card2:#100E0A;
+    --line:#2a2620;
+    --line2:#3a3528;
+    --gold:#E8C766;
+    --gold-dim:#9c7c1f;
+    --text:#EDE6D6;
+    --muted:#8C8576;
+    --muted2:#5c5749;
+    --field:#0F0D09;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    min-height:100vh;
+    background:
+      radial-gradient(1200px 600px at 20% -10%, rgba(232,199,102,0.06), transparent),
+      radial-gradient(900px 500px at 100% 110%, rgba(201,162,39,0.05), transparent),
+      var(--bg);
+    font-family:'Tajawal', sans-serif;
+    color:var(--text);
+    display:flex;
+    justify-content:center;
+    padding:24px 16px;
+  }
+  .wrap{width:100%; max-width:640px;}
+  .eyebrow{
+    text-align:center;
+    font-family:'Cairo', sans-serif;
+    font-size:11px;
+    letter-spacing:.3em;
+    color:var(--gold-dim);
+    margin-bottom:8px;
+  }
+  .eyebrow-en{
+    text-align:center;
+    font-family:'Cairo', sans-serif;
+    font-size:12px;
+    letter-spacing:.04em;
+    color:var(--muted);
+    margin-bottom:14px;
+    direction:ltr;
+  }
+  h1{
+    text-align:center;
+    font-family:'Cairo', sans-serif;
+    font-size:26px;
+    margin:0 0 8px;
+  }
+  .sub{
+    text-align:center;
+    color:var(--muted);
+    font-size:14px;
+    max-width:420px;
+    margin:0 auto 24px;
+    line-height:1.6;
+  }
+  .card{
+    background:linear-gradient(180deg, var(--card) 0%, var(--card2) 100%);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:24px;
+    box-shadow:0 20px 60px rgba(0,0,0,0.5);
+  }
+  /* progress */
+  .labels{display:flex; justify-content:space-between; margin-bottom:8px;}
+  .labels span{
+    flex:1; text-align:center; font-size:10px; font-weight:500;
+    color:var(--muted2); transition:color .3s;
+  }
+  .labels span.done{color:var(--muted);}
+  .labels span.active{color:var(--gold);}
+  .tape{position:relative; height:26px; display:flex; align-items:center; margin-bottom:24px;}
+  .tape-line{position:absolute; inset-inline:0; height:2px; background:var(--line);}
+  .tape-fill{position:absolute; inset-inline-end:0; height:2px; background:linear-gradient(to left, var(--gold), var(--gold-dim)); transition:width .5s ease;}
+  .ticks{position:absolute; inset-inline:0; display:flex; justify-content:space-between;}
+  .tick{width:10px; height:10px; border-radius:50%; border:1px solid var(--line2); background:var(--card); transition:all .3s;}
+  .tick.reached{width:10px; height:10px; background:var(--gold-dim); border-color:var(--gold-dim);}
+  .tick.active{width:14px; height:14px; background:var(--gold); border-color:var(--gold); box-shadow:0 0 10px rgba(232,199,102,.6);}
+
+  .step{display:none; max-height:58vh; overflow-y:auto; padding-inline:2px;}
+  .step.show{display:block;}
+
+  label.field{display:block; margin-bottom:18px;}
+  .flabel{display:block; font-size:14px; color:var(--gold); margin-bottom:6px; font-weight:500;}
+  .fhint{display:block; font-size:12px; color:var(--muted); margin-bottom:8px;}
+  input[type=text], textarea{
+    width:100%;
+    background:var(--field);
+    border:1px solid var(--line2);
+    border-radius:10px;
+    padding:12px 14px;
+    color:var(--text);
+    font-family:inherit;
+    font-size:15px;
+    outline:none;
+    transition:border-color .2s;
+  }
+  input[type=text]::placeholder, textarea::placeholder{color:var(--muted2);}
+  input[type=text]:focus, textarea:focus{border-color:var(--gold);}
+  textarea{resize:none; min-height:80px;}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .chips{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{
+    padding:9px 14px; border-radius:999px; font-size:14px;
+    border:1px solid var(--line2); background:transparent; color:#C9C2B0;
+    cursor:pointer; transition:all .2s; font-family:inherit;
+  }
+  .chip:hover{border-color:rgba(232,199,102,.6);}
+  .chip.active{background:var(--gold); color:var(--card); border-color:var(--gold); font-weight:700;}
+
+  .nav{display:flex; justify-content:space-between; margin-top:22px; padding-top:18px; border-top:1px solid var(--line);}
+  .btn{
+    border:none; border-radius:10px; font-family:inherit; cursor:pointer;
+    font-size:14px; padding:11px 22px; transition:all .2s;
+  }
+  .btn-gold{background:var(--gold); color:var(--card); font-weight:700;}
+  .btn-gold:hover{background:#f2d684;}
+  .btn-ghost{background:transparent; color:var(--muted); padding:11px 18px;}
+  .btn-ghost:hover{color:var(--text);}
+  .btn-ghost:disabled{opacity:.3; cursor:default;}
+  .btn-outline{background:transparent; border:1px solid var(--line2); color:var(--text); font-weight:500;}
+  .btn-outline:hover{border-color:rgba(232,199,102,.6);}
+
+  h3.review-title{font-family:'Cairo', sans-serif; color:var(--gold); margin:0 0 12px; font-size:16px;}
+  pre.summary{
+    white-space:pre-wrap; font-family:'Tajawal', sans-serif; font-size:13.5px;
+    color:#C9C2B0; background:var(--field); border:1px solid var(--line);
+    border-radius:10px; padding:16px; line-height:1.8; margin:0;
+  }
+  .actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px;}
+  .note{font-size:12px; color:var(--muted); margin-top:12px;}
+
+  .studio-toggle{text-align:center; margin-top:18px;}
+  .studio-toggle button{background:none; border:none; color:var(--muted2); font-size:12px; cursor:pointer; font-family:inherit;}
+  .studio-toggle button:hover{color:var(--muted);}
+  .studio{margin-top:12px; border:1px solid var(--line); background:var(--field); border-radius:14px; padding:16px; max-height:38vh; overflow-y:auto; display:none;}
+  .studio.show{display:block;}
+  .studio-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;}
+  .studio-head span{font-size:12px; color:var(--gold);}
+  .studio-head button{background:none; border:none; color:var(--muted); font-size:12px; cursor:pointer; font-family:inherit;}
+  .sub-item{font-size:12px; color:#C9C2B0; padding:8px 0; border-bottom:1px solid var(--line);}
+  .sub-item:last-child{border-bottom:none;}
+  .sub-item .name{font-weight:700; color:var(--gold);}
+  .sub-item .meta{color:var(--muted2); margin-top:2px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">تفاصيل ديكور · Details</div>
+  <div class="eyebrow-en">Eng. Osama Abdelrazek — Interior Design</div>
+  <h1>استمارة بداية مشروعك</h1>
+  <p class="sub">جاوب على الأسئلة دي بهدوء، وهتبقى عندنا كل التفاصيل عشان نبدأ تصميم مساحتك صح من أول مرة.</p>
+
+  <div class="card">
+    <div class="labels" id="labels"></div>
+    <div class="tape">
+      <div class="tape-line"></div>
+      <div class="tape-fill" id="tapeFill"></div>
+      <div class="ticks" id="ticks"></div>
+    </div>
+
+    <!-- Step 0 -->
+    <div class="step show" data-step="0">
+      <label class="field"><span class="flabel">اسمك</span>
+        <input type="text" id="name" placeholder="مثال: محمد أحمد" />
+      </label>
+      <div class="grid2">
+        <label class="field"><span class="flabel">رقم التواصل (واتساب)</span>
+          <input type="text" id="phone" placeholder="01xxxxxxxxx" />
+        </label>
+        <label class="field"><span class="flabel">البريد الإلكتروني (اختياري)</span>
+          <input type="text" id="email" placeholder="example@email.com" />
+        </label>
+      </div>
+      <label class="field"><span class="flabel">نوع المساحة</span>
+        <div class="chips" id="spaceTypeChips"></div>
+      </label>
+      <div class="grid2">
+        <label class="field"><span class="flabel">المساحة (م²)</span>
+          <input type="text" id="area" placeholder="مثال: 120" />
+        </label>
+        <label class="field"><span class="flabel">الموقع / المدينة</span>
+          <input type="text" id="location" placeholder="مثال: القاهرة" />
+        </label>
+      </div>
+      <label class="field"><span class="flabel">حالة استلام الوحدة</span>
+        <span class="fhint">مهم جداً لتحديد التكلفة والوقت بدقة</span>
+        <div class="chips" id="unitStatusChips"></div>
+      </label>
+    </div>
+
+    <!-- Step 1 -->
+    <div class="step" data-step="1">
+      <label class="field"><span class="flabel">عدد الأفراد اللي هيستخدموا المكان</span>
+        <span class="fhint">مفيد عشان نعرف نوع الأثاث والمساحات المطلوبة</span>
+        <input type="text" id="occupants" placeholder="مثال: زوجين + طفلين" />
+      </label>
+      <label class="field"><span class="flabel">إزاي بتستخدموا المكان في يومكم؟</span>
+        <span class="fhint">بتستقبلوا ضيوف كتير؟ بتشتغلوا من البيت؟ محتاجين أوضة العاب للأطفال؟</span>
+        <textarea id="usage" placeholder="اكتب وصف بسيط..."></textarea>
+      </label>
+      <label class="field"><span class="flabel">مين بياخد القرار النهائي في التصميم؟</span>
+        <span class="fhint">مهم نعرف مين هيوافق على التصميم النهائي، خاصة لو المشروع لعيلة</span>
+        <input type="text" id="decisionMaker" placeholder="مثال: أنا وزوجتي مع بعض" />
+      </label>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="step" data-step="2">
+      <label class="field"><span class="flabel">روابط صور بتعجبك (Pinterest / Instagram)</span>
+        <span class="fhint">ابعت أي روابط أو وصف لصور شدتك حتى لو مش لنفس مساحتك</span>
+        <textarea id="pinterestLinks" placeholder="مثال: https://pin.it/..." style="min-height:60px;"></textarea>
+      </label>
+      <label class="field"><span class="flabel">إيه اللي شدّك في الصور دي بالظبط؟</span>
+        <span class="fhint">الألوان؟ الإضاءة؟ البساطة؟ الخامات؟</span>
+        <textarea id="likedAbout" style="min-height:60px;"></textarea>
+      </label>
+      <label class="field"><span class="flabel">فيه حاجات مكروهة عندك في الديكور؟</span>
+        <textarea id="dislikes" placeholder="مثال: مش بحب الألوان الغامقة جداً" style="min-height:60px;"></textarea>
+      </label>
+      <label class="field"><span class="flabel">الأنماط اللي بتميل لها</span>
+        <span class="fhint">اختار حاجة واحدة أو أكتر</span>
+        <div class="chips" id="styleChips"></div>
+      </label>
+      <label class="field"><span class="flabel">ألوان بتفضلها</span>
+        <input type="text" id="colors" placeholder="مثال: بيج وأخضر زيتي" />
+      </label>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="step" data-step="3">
+      <label class="field"><span class="flabel">الميزانية التقريبية للتنفيذ</span>
+        <span class="fhint">رقم تقريبي يكفي، مش لازم يكون دقيق</span>
+        <input type="text" id="budget" placeholder="مثال: من 150 لـ 250 ألف جنيه" />
+      </label>
+      <label class="field"><span class="flabel">المدة المتاحة لتنفيذ المشروع</span>
+        <input type="text" id="timeline" placeholder="مثال: شهرين" />
+      </label>
+      <label class="field"><span class="flabel">لو الميزانية ضاقت، إيه اللي لازم يتنفذ ومفيش عنه تنازل؟</span>
+        <span class="fhint">ده بيساعدنا نرتب الأولويات صح لو احتجنا نوفر في حاجة</span>
+        <textarea id="priority" placeholder="مثال: لازم يبقى فيه غرفة أطفال متكاملة، والباقي ممكن يتأجل"></textarea>
+      </label>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="step" data-step="4">
+      <label class="field"><span class="flabel">فيه قطع أثاث أو حاجات عايز تحتفظ بيها؟</span>
+        <textarea id="keepPieces" placeholder="مثال: أنتريه العيلة، لوحة فنية..."></textarea>
+      </label>
+      <label class="field"><span class="flabel">فيه قيود في المكان لازم نعرفها؟</span>
+        <span class="fhint">تكييف مركزي، إضاءة سقف ثابتة، أعمدة، إلخ</span>
+        <textarea id="constraints"></textarea>
+      </label>
+    </div>
+
+    <!-- Step 5 -->
+    <div class="step" data-step="5">
+      <h3 class="review-title">مراجعة سريعة قبل الإرسال</h3>
+      <pre class="summary" id="summaryBox"></pre>
+      <div class="actions">
+        <a class="btn btn-gold" id="waBtn" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none; display:inline-block;">إرسال عبر واتساب</a>
+        <button class="btn btn-outline" id="copyBtn">نسخ التفاصيل</button>
+      </div>
+      <p class="note">دوس "إرسال عبر واتساب" عشان يفتحلك واتساب وكل التفاصيل دي جاهزة في رسالة، تقدر تبعتها على طول.</p>
+    </div>
+
+    <div class="nav" id="navRow">
+      <button class="btn btn-ghost" id="backBtn" disabled>السابق</button>
+      <button class="btn btn-gold" id="nextBtn">التالي</button>
+    </div>
+  </div>
+
+  </div>
+
+<script>
+// ===== استبدل الرقم ده برقم الواتساب بتاعك (كود مصر 20 + رقمك من غير الصفر الأول) =====
+const WHATSAPP_NUMBER = "201013556614";
+
+const STEPS = [
+  {id:"basics", label:"المساحة"},
+  {id:"usage", label:"الاستخدام"},
+  {id:"taste", label:"الذوق"},
+  {id:"budget", label:"الميزانية"},
+  {id:"extras", label:"تفاصيل إضافية"},
+  {id:"review", label:"المراجعة"},
+];
+const SPACE_TYPES = ["شقة سكن","شقة إيجار","شقة استثمار","مكتب","محل / مساحة تجارية","فيلا"];
+const UNIT_STATUS = ["على المحارة","نصف تشطيب","تسليم كامل (تجديد)"];
+const STYLE_WORDS = ["مودرن بسيط","كلاسيك","نيوكلاسيك","بوهيمي","صناعي (Industrial)","دافئ وخشبي","فاخر غامق","مينيمال أبيض"];
+
+let step = 0;
+let data = { spaceType:"", unitStatus:"", styles:[] };
+
+// build labels & ticks
+const labelsEl = document.getElementById('labels');
+const ticksEl = document.getElementById('ticks');
+STEPS.forEach((s,i)=>{
+  const lab = document.createElement('span'); lab.textContent = s.label; lab.dataset.i=i;
+  labelsEl.appendChild(lab);
+  const tick = document.createElement('div'); tick.className='tick'; tick.dataset.i=i;
+  ticksEl.appendChild(tick);
+});
+
+function buildChips(containerId, options, multi, dataKey){
+  const el = document.getElementById(containerId);
+  el.innerHTML = '';
+  options.forEach(opt=>{
+    const b = document.createElement('button');
+    b.type='button'; b.className='chip'; b.textContent=opt;
+    b.onclick = ()=>{
+      if(multi){
+        const idx = data[dataKey].indexOf(opt);
+        if(idx>-1) data[dataKey].splice(idx,1); else data[dataKey].push(opt);
+        b.classList.toggle('active');
+      } else {
+        data[dataKey] = opt;
+        [...el.children].forEach(c=>c.classList.remove('active'));
+        b.classList.add('active');
+      }
+    };
+    el.appendChild(b);
+  });
+}
+buildChips('spaceTypeChips', SPACE_TYPES, false, 'spaceType');
+buildChips('unitStatusChips', UNIT_STATUS, false, 'unitStatus');
+buildChips('styleChips', STYLE_WORDS, true, 'styles');
+
+const fieldIds = ['name','phone','email','area','location','occupants','usage','decisionMaker','pinterestLinks','likedAbout','dislikes','colors','budget','timeline','priority','keepPieces','constraints'];
+fieldIds.forEach(id=>{
+  const el = document.getElementById(id);
+  el.addEventListener('input', ()=> data[id] = el.value);
+});
+
+function renderProgress(){
+  [...labelsEl.children].forEach((l,i)=>{
+    l.classList.toggle('active', i===step);
+    l.classList.toggle('done', i<step);
+  });
+  [...ticksEl.children].forEach((t,i)=>{
+    t.classList.toggle('active', i===step);
+    t.classList.toggle('reached', i<=step);
+  });
+  document.getElementById('tapeFill').style.width = (step/(STEPS.length-1)*100)+'%';
+}
+
+function showStep(){
+  document.querySelectorAll('.step').forEach(s=>{
+    s.classList.toggle('show', Number(s.dataset.step)===step);
+  });
+  document.getElementById('navRow').style.display = step===5 ? 'none' : 'flex';
+  document.getElementById('backBtn').disabled = step===0;
+  renderProgress();
+  if(step===5) buildSummary();
+}
+
+function val(v){ return v && v.trim() ? v : '—'; }
+
+function summaryText(){
+  return `طلب تصميم جديد — تفاصيل ديكور
+────────────────────
+الاسم: ${val(data.name)}
+رقم التواصل: ${val(data.phone)}
+البريد الإلكتروني: ${val(data.email)}
+
+نوع المساحة: ${val(data.spaceType)}
+حالة استلام الوحدة: ${val(data.unitStatus)}
+المساحة: ${val(data.area)} م²
+الموقع: ${val(data.location)}
+
+عدد الأفراد: ${val(data.occupants)}
+الاستخدام اليومي: ${val(data.usage)}
+مين بياخد القرار النهائي: ${val(data.decisionMaker)}
+
+روابط إلهام (Pinterest/Instagram): ${val(data.pinterestLinks)}
+اللي عجبه في الصور: ${val(data.likedAbout)}
+حاجات بيكرهها: ${val(data.dislikes)}
+الأنماط المفضلة: ${(data.styles && data.styles.length) ? data.styles.join('، ') : '—'}
+الألوان المفضلة: ${val(data.colors)}
+
+الميزانية التقريبية: ${val(data.budget)}
+المدة المتاحة للتنفيذ: ${val(data.timeline)}
+الأولوية عند تقليل الميزانية: ${val(data.priority)}
+
+قطع موجودة هيحتفظ بيها: ${val(data.keepPieces)}
+قيود في المكان: ${val(data.constraints)}`;
+}
+
+function buildSummary(){
+  document.getElementById('summaryBox').textContent = summaryText();
+  const link = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(summaryText())}`;
+  document.getElementById('waBtn').href = link;
+}
+
+document.getElementById('nextBtn').onclick = ()=>{ step = Math.min(step+1, STEPS.length-1); showStep(); };
+document.getElementById('backBtn').onclick = ()=>{ step = Math.max(step-1, 0); showStep(); };
+
+document.getElementById('copyBtn').onclick = async ()=>{
+  try{
+    await navigator.clipboard.writeText(summaryText());
+    const b = document.getElementById('copyBtn');
+    const old = b.textContent; b.textContent = '✓ تم النسخ';
+    setTimeout(()=> b.textContent = old, 2000);
+  }catch(e){}
+};
+
+showStep();
+</script>
+</body>
+</html>
